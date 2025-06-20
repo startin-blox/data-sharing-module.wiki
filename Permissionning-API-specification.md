@@ -60,7 +60,7 @@ The list of scopes is coming from a publicly accessible link to the scope taxono
 
 Updating the list of scopes assigned to a given platform for an enterprise is done by sending a PUT request to the `https://myapplication.com/enterprises/{enterpriseId}/platforms/{localId}` and passing a payload which contains the list of hasAssignedScopes with the proper entries added or removed from there:
 
-```
+```json
 {
   "@id": "https://api.proxy-dev.cqcm.startinblox.com/profile",
   "@type": "dfc-t:Platform",
@@ -68,22 +68,22 @@ Updating the list of scopes assigned to a given platform for an enterprise is do
   "dfc-t:hasAssignedScopes": {
     "@list": [
       {
-        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/ReadEnterprise",
+        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadEnterprise",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "ReadEnterprise"
       },
       {
-        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/WriteEnterprise",
+        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#WriteEnterprise",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "WriteEnterprise"
       },
       {
-        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/ReadProducts",
+        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadProducts",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "ReadProducts"
       },
       {
-        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/WriteProducts",
+        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#WriteProducts",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "WriteProducts"
       }
@@ -92,3 +92,5 @@ Updating the list of scopes assigned to a given platform for an enterprise is do
   }
 }
 ```
+
+If ok, this call answers a 200 status code with the same payload as sent. The component will then trigger a reload of the /platforms/ endpoint.
