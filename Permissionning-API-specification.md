@@ -1,0 +1,94 @@
+## Document goal
+
+This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
+
+It will allow platforms developers to implement the endpoints needed for the client side module to work properly.
+
+During this first implementation, we took to point of view of an enterprise managing platforms and their associated scopes.
+
+## List the plaftorms and currently assigned scopes
+
+To load the initial data for a given enterprise, we designed a GET api endpoint accessible on URI `https://myapplication.com/enterprises/{enterpriseId}/platforms` which MUST return a rdf:List of knowns platforms, each handling a list of assignedScopes like so:
+
+```json
+{
+  "@context": "https://github.com/datafoodconsortium/ontology/blob/master/src/DFC_TechnicalOntology.owl",
+  "@id": "https://mydataserver.com/enterprises/{enterpriseId}/platforms",
+  "dfc-t:platforms": {  
+    "@type": "rdf:List",
+    "@list": [
+      {
+        "@id": "https://waterlooregionfood.ca/profile",
+        "@type": "dfc-t:Platform",
+        "localId": "xxxxxxxxxxxxxxxxx",
+        "dfc-t:hasAssignedScopes": {
+          "@type": "rdf:List",
+          "@list": [
+            {
+               "@id": "https://mydataserver.com/enterprises/{enterpriseId}/scopes/ReadEnterprise",
+               "dfc-t:scope": "ReadEnterprise",
+               "@type": "dfc-t:Scope"
+            }
+          ]
+        }
+      },
+      {
+        "@id": "https://anotherportal.ca/portal/profile",
+        "@type": "dfc-t:Platform",
+        "localId": "yyyyyyyyyyyyyyy",
+        "dfc-t:hasAssignedScopes": {
+           "@type": "rdf:List",
+           "@list": []
+        }
+      }
+    ]
+  }
+}
+```
+
+One important field is the `localId` which is an ID internal to the current platform on which the enterprise is managing its products and access rights, which is then used to PUT the platform/scope association on the proper "association entity".
+
+This is also the endpoint which will be called to refresh of the list upon any modifications using the scope association PUT request detailed below.
+
+## List all the scopes
+
+The list of scopes is coming from a publicly accessible link to the scope taxonomy hosted on cdn.startinblox.com for now. The two links are:
+- [json-ld version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.jsonld)
+- [rdf/xml version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf)
+
+## Assign a scope to a platform
+
+Updating the list of scopes assigned to a given platform for an enterprise is done by sending a PUT request to the `https://myapplication.com/enterprises/{enterpriseId}/platforms/{localId}` and passing a payload which contains the list of hasAssignedScopes with the proper entries added or removed from there:
+
+```
+{
+  "@id": "https://api.proxy-dev.cqcm.startinblox.com/profile",
+  "@type": "dfc-t:Platform",
+  "localId": "682b2e2b031c28f69cda1645",
+  "dfc-t:hasAssignedScopes": {
+    "@list": [
+      {
+        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/ReadEnterprise",
+        "@type": "dfc-t:Scope",
+        "dfc-t:scope": "ReadEnterprise"
+      },
+      {
+        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/WriteEnterprise",
+        "@type": "dfc-t:Scope",
+        "dfc-t:scope": "WriteEnterprise"
+      },
+      {
+        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/ReadProducts",
+        "@type": "dfc-t:Scope",
+        "dfc-t:scope": "ReadProducts"
+      },
+      {
+        "@id": "https://data-server.cqcm.startinblox.com/enterprises/1/platforms/scopes/WriteProducts",
+        "@type": "dfc-t:Scope",
+        "dfc-t:scope": "WriteProducts"
+      }
+    ],
+    "@type": "rdf:List"
+  }
+}
+```
