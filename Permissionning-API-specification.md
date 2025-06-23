@@ -1,6 +1,7 @@
 ---
 title: DPM API reference specification
 ---
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -49,7 +50,7 @@ To load the initial data for a given enterprise, we designed a GET api endpoint 
 }
 ```
 
-One important field is the `localId` which is an ID internal to the current platform on which the enterprise is managing its products and access rights, which is then used to PUT the platform/scope association on the proper "association entity".
+One important field is the `localId` which is an ID internal to the current platform on which the enterprise is managing its products and access rights, which is then used to PUT the platform/scope association on the proper "association entity". It means that the platform in which the module is integrated needs to support 
 
 This is also the endpoint which will be called to refresh of the list upon any modifications using the scope association PUT request detailed below.
 
