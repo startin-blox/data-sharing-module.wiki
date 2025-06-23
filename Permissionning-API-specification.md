@@ -94,3 +94,12 @@ Updating the list of scopes assigned to a given platform for an enterprise is do
 ```
 
 If ok, this call answers a 200 status code with the same payload as sent. The component will then trigger a reload of the /platforms/ endpoint.
+
+
+## Impact on the DFC API itself
+
+After that, the idea is for endpoints conforming to the DFC API (example available [here](https://coopcircuits.fr/api-docs/index.html) and [here](https://app.swaggerhub.com/apis-docs/RAGGEDSTAFF23/dfc-sample_api)) to secure the endpoints access by introspecting the authorization token provided with the request against the common keycloak instance and filtering the answers to only returns data associated with enterprises which actually gave access to the requesting portal.
+
+## Security considerations
+
+An upcoming feature will allow implementers of the module to pass an authorization token to it as an additional attribute to secure the calls described above. See issue https://git.startinblox.com/components/solid-data-permissioning/-/issues/4
