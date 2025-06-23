@@ -50,7 +50,7 @@ One important field is the `localId` which is an ID internal to the current plat
 
 This is also the endpoint which will be called to refresh of the list upon any modifications using the scope association PUT request detailed below.
 
-## List all the scopes
+## List all the scopes
 
 The list of scopes is coming from a publicly accessible link to the scope taxonomy hosted on cdn.startinblox.com for now. The two links are:
 - [json-ld version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.jsonld)
