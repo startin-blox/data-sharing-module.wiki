@@ -1,3 +1,6 @@
+---
+title: DPM API reference specification
+---
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
