@@ -3,6 +3,7 @@ title: DPM API reference specification
 ---
 
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -112,6 +113,7 @@ If ok, this call answers a 200 status code with the same payload as sent. The co
 ### Notes for platforms implementers
 
 This PUT call is the one which allows you to manage the platform/scope association for a given enterprise. The associated GET one, returning the exact same content is also required.
+The @id **MUST** reference the actual WebID profile URI of the actual platform, like _https://api.proxy-dev.cqcm.startinblox.com/profile_ for instance and your internal ID used for targetting the proper object on your side **MUST be serialized as localId**
 
 ## Impact on the DFC API itself
 
