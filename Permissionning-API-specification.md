@@ -2,6 +2,7 @@
 title: DPM API reference specification
 ---
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -56,13 +57,22 @@ This is also the endpoint which will be called to refresh of the list upon any m
 
 ## List all the scopes
 
-The list of scopes is coming from a publicly accessible link to the scope taxonomy hosted on cdn.startinblox.com for now. The two links are:
+The list of scopes is coming from a publicly accessible link to a list of scope hosted on [cdn.startinblox.com here](https://cdn.startinblox.com/owl/dfc/scopes.jsonld).
+
+The next version of this list is conforming to the taxonomy approach based on Skos used by DFC for productTypes or measurement units and has been drafted and hosted on cdn.startinblox.com for now. The two links are:
 - [json-ld version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.jsonld)
 - [rdf/xml version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf)
 
+This version still needs to be validated. Upon validation it could be integrated in the taxonomies folder of the official DFC standard, and then integrated as the reference list of scopes used by the module
+
+### Notes for platforms implementers
+
+For identifying a scope in a consistent way on your side when checking it for filtering requests or storing the scopes/platforms associations, you should rely on the dfc-t:scope property available as a literal, for instance "WriteEnterprise", "ReadEnterprise", "WriteProducts", "ReadProducts", ...
+Relying on the complete @ids would be a more standard approach but as the location of the current list will change, relying on this literal for now will be safer.
+
 ## Assign a scope to a platform
 
-Updating the list of scopes assigned to a given platform for an enterprise is done by sending a PUT request to the `https://myapplication.com/enterprises/{enterpriseId}/platforms/{localId}` and passing a payload which contains the list of hasAssignedScopes with the proper entries added or removed from there:
+Updating the list of scopes assigned to a given platform for an enterprise is done by sending a **PUT** request to the `https://myapplication.com/enterprises/{enterpriseId}/platforms/{localId}` uri and passing a payload which contains the list of hasAssignedScopes with the proper entries added or removed from there:
 
 ```json
 {
@@ -98,6 +108,10 @@ Updating the list of scopes assigned to a given platform for an enterprise is do
 ```
 
 If ok, this call answers a 200 status code with the same payload as sent. The component will then trigger a reload of the /platforms/ endpoint.
+
+### Notes for platforms implementers
+
+This PUT call is the one which allows you to manage the platform/scope association for a given enterprise. The associated GET one, returning the exact same content is also required.
 
 ## Impact on the DFC API itself
 
