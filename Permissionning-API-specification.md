@@ -4,6 +4,7 @@ title: DPM API reference specification
 
 
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -31,7 +32,7 @@ To load the initial data for a given enterprise, we designed a GET api endpoint 
           "@type": "rdf:List",
           "@list": [
             {
-               "@id": "https://mydataserver.com/enterprises/{enterpriseId}/scopes/ReadEnterprise",
+               "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadEnterprise",
                "dfc-t:scope": "ReadEnterprise",
                "@type": "dfc-t:Scope"
             }
