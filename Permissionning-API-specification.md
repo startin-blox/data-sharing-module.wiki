@@ -5,6 +5,7 @@ title: DPM API reference specification
 
 
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -19,7 +20,7 @@ To load the initial data for a given enterprise, we designed a GET api endpoint 
 
 ```json
 {
-  "@context": "https://github.com/datafoodconsortium/ontology/blob/master/src/DFC_TechnicalOntology.owl",
+  "@context": "https://cdn.startinblox.com/owl/context-bis.jsonld",
   "@id": "https://mydataserver.com/enterprises/{enterpriseId}/platforms",
   "dfc-t:platforms": {  
     "@type": "rdf:List",
@@ -32,7 +33,7 @@ To load the initial data for a given enterprise, we designed a GET api endpoint 
           "@type": "rdf:List",
           "@list": [
             {
-               "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadEnterprise",
+               "@id": "https://cdn.startinblox.com/owl/dfc/scopes.jsonld#ReadEnterprise",
                "dfc-t:scope": "ReadEnterprise",
                "@type": "dfc-t:Scope"
             }
@@ -78,28 +79,29 @@ Updating the list of scopes assigned to a given platform for an enterprise is do
 
 ```json
 {
+  "@context": "https://cdn.startinblox.com/owl/context-bis.jsonld",
   "@id": "https://api.proxy-dev.cqcm.startinblox.com/profile",
   "@type": "dfc-t:Platform",
   "localId": "682b2e2b031c28f69cda1645",
   "dfc-t:hasAssignedScopes": {
     "@list": [
       {
-        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadEnterprise",
+        "@id": "https://cdn.startinblox.com/owl/dfc/scopes.jsonld#ReadEnterprise",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "ReadEnterprise"
       },
       {
-        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#WriteEnterprise",
+        "@id": "https://cdn.startinblox.com/owl/dfc/scopes.jsonld#WriteEnterprise",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "WriteEnterprise"
       },
       {
-        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#ReadProducts",
+        "@id": "https://cdn.startinblox.com/owl/dfc/scopes.jsonld#ReadProducts",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "ReadProducts"
       },
       {
-        "@id": "https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf#WriteProducts",
+        "@id": "https://cdn.startinblox.com/owl/dfc/scopes.jsonld#WriteProducts",
         "@type": "dfc-t:Scope",
         "dfc-t:scope": "WriteProducts"
       }
