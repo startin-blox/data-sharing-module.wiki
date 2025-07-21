@@ -1,8 +1,8 @@
 # Architecture diagram
 
-![FDC.drawio_1_](uploads/0175beda6ab967ae99ffc16ba5b32e09/FDC.drawio_1_.png)
-
 Here is a focused version of [the complete diagram available here](https://drive.google.com/file/d/1GDHzEVMzQtzNUQdktALaFFl8psVHsu6A/view)
+
+![FDC.drawio_1_](uploads/0175beda6ab967ae99ffc16ba5b32e09/FDC.drawio_1_.png)
 
 # Overall concept
 
