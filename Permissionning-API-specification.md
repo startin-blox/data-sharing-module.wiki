@@ -1,11 +1,6 @@
 ---
 title: DPM API reference specification
 ---
-
-
-
-
-
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -125,3 +120,13 @@ After that, the idea is for endpoints conforming to the DFC API (example availab
 ## Security considerations
 
 An upcoming feature will allow implementers of the module to pass an authorization token to it as an additional attribute to secure the calls described above. See issue https://git.startinblox.com/components/solid-data-permissioning/-/issues/4
+
+## List of existing proxy servers
+
+For development and validation purposes, some proxy servers have already been set and can be referenced by platforms developers in their internal configuration. All of those proxy servers have been referenced in as existing client in [the staging keycloak](https://kc.cqcm.startinblox.com) and are assigned the proper scopes so the tokens can be properly resolved. This list includes:
+
+- https://api.proxy-dev.cqcm.startinblox.com/profile which is the initial development environment, to be used through your development phase
+- https://api.proxy-dev2.cqcm.startinblox.com/profile which is a duplicate of the previous one with minor adaptations, to demonstrate how all the components behave when there is more than one existing platform
+- https://api.proxy-stg.cqcm.startinblox.com/profile which is the staging environment linked to the existing staging map available at https://cqcm-map.startinblox.com/
+
+So for a platform willing to test/demonstrate an end-to-end integration with the existing staging map, it should focus on assigning scopes on data for the proxy "https://api.proxy-stg.cqcm.startinblox.com/profile".
