@@ -2,6 +2,7 @@
 title: DPM API reference specification
 ---
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -120,7 +121,7 @@ After that, the idea is for endpoints conforming to the DFC API (example availab
 
 The `solid-permissioning` is a [web component](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) which can be integrated into a HTML page, relying on the Startin'Blox scripts:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="fr">
     <head>
