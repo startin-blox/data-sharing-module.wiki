@@ -1,6 +1,7 @@
 ---
 title: DPM API reference specification
 ---
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -49,9 +50,7 @@ To load the initial data for a given enterprise, we designed a GET api endpoint 
 }
 ```
 
-One important field is the `localId` which is an ID internal to the current platform on which the enterprise is managing its products and access rights, which is then used to PUT the platform/scope association on the proper "association entity". It means that the platform in which the module is integrated needs to support 
-
-This is also the endpoint which will be called to refresh of the list upon any modifications using the scope association PUT request detailed below.
+One important field is the `localId` which is the ID of the `dfc-t:Platform` on the data-server. It will be used by our permissioning web-component when the user PUTs new assigned scopes for the platform, sending a PUT request to `enterprises/{enterpriseId}/platforms/{platformId}` (detailed below).
 
 ## List all the scopes
 
@@ -61,7 +60,7 @@ The next version of this list is conforming to the taxonomy approach based on Sk
 - [json-ld version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.jsonld)
 - [rdf/xml version](https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.rdf)
 
-This version still needs to be validated. Upon validation it could be integrated in the taxonomies folder of the official DFC standard, and then integrated as the reference list of scopes used by the module
+In future this document may be integrated in the taxonomies folder of the official DFC standard, and then integrated as the reference list of scopes used by the module. Validation is ongoing while the network is in staging.
 
 ### Notes for platforms implementers
 
@@ -117,9 +116,57 @@ The @id **MUST** reference the actual WebID profile URI of the actual platform, 
 
 After that, the idea is for endpoints conforming to the DFC API (example available [here](https://coopcircuits.fr/api-docs/index.html) and [here](https://app.swaggerhub.com/apis-docs/RAGGEDSTAFF23/dfc-sample_api)) to secure the endpoints access by introspecting the authorization token provided with the request against the common keycloak instance and filtering the answers to only returns data associated with enterprises which actually gave access to the requesting portal.
 
-## Security considerations
+## Integrating the web component
 
-An upcoming feature will allow implementers of the module to pass an authorization token to it as an additional attribute to secure the calls described above. See issue https://git.startinblox.com/components/solid-data-permissioning/-/issues/4
+The `solid-permissioning` is a [web component](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) which can be integrated into a HTML page, relying on the Startin'Blox scripts:
+
+```
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <title>Platform Authorizations</title>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/@startinblox/core@latest/dist/index.js"></script>
+    </head>
+    <body>
+        <style>
+            solid-permissioning {
+                max-width: 1000px;
+                margin: 10px auto;
+                width: 100%;
+            }
+        </style>
+        <script type="module">
+            window.orbit = {
+                client: {
+                name: "Orbit",
+                logo: "https://cdn.startinblox.com/logos/ACME.svg",
+                },
+                components: [],
+                getRoute: (route) => route,
+                getDefaultRoute: () => "",
+                getComponent: () => undefined,
+                getComponentFromRoute: () => undefined,
+                Swal: () => {},
+                defaultRoute: "",
+                federations: {},
+                componentSet: new Set(["routing", "menu", "menu-top", "autoLogin", "solid-permissioning"]),
+            };
+        </script>
+        <solid-permissioning
+            data-src="{{ enterprise_platforms_url }}"
+            scopes-uri="https://cdn.startinblox.com/owl/dfc/taxonomies/scopes.jsonld"
+            auth-token="{{ auth_token }}"
+            auto-lang=""
+            norouter="">
+        </solid-permissioning>
+        <script src="https://cdn.jsdelivr.net/npm/@startinblox/solid-data-permissioning@latest/dist/index.js" type="module"></script>
+    </body>
+</html>
+```
+
+Note the injection of two properties into the `solid-permissioning` element:
+* `data-src`: an absolute URL pointing to your platforms endpoint, e.g. `https://myapplication.com/enterprises/{enterpriseId}/platforms`
+* `auth-token`: a token which can be used to authenticate the user in the PUT operation. The authenticated user SHOULD be verified by the server to have the necessary permissions to override the scopes afforded to a given platform for the given enterprise.
 
 ## List of existing proxy servers
 
