@@ -3,6 +3,7 @@ title: DPM API reference specification
 ---
 
 
+
 ## Document goal
 
 This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
@@ -65,7 +66,7 @@ In future this document may be integrated in the taxonomies folder of the offici
 
 ### Notes for platforms implementers
 
-For identifying a scope in a consistent way on your side when checking it for filtering requests or storing the scopes/platforms associations, you should rely on the dfc-t:scope property available as a literal, for instance "WriteEnterprise", "ReadEnterprise", "WriteProducts", "ReadProducts", ...
+For identifying a scope in a consistent way on your side when checking it for filtering requests or storing the scopes/platforms associations, you should rely on the `dfc-t:scope` property available as a literal, for instance "**WriteEnterprise**", "**ReadEnterprise**", "**WriteProducts**", "**ReadProducts**", ...
 Relying on the complete @ids would be a more standard approach but as the location of the current list will change, relying on this literal for now will be safer.
 
 ## Assign a scope to a platform
