@@ -22,6 +22,18 @@ For each `Read*` scope that you wish to support (i.e. from Products, Orders and 
 
 The information they share SHOULD be filtered by the scopes assigned to the proxy, and these scopes SHOULD be assigned per user (per enterprise).
 
+Data returned by each endpoint MUST be serialized in valid RDF (e.g. JSON-LD) and should use the DFC ontologies for serialization, e.g.
+
+```json
+{
+    "@id": "https://mywebsite.com/enterprises/1/",
+    "@type": "dfc-b:Enterprise",
+    "dfc-b:name": "My cool enterprise"
+}
+```
+
+`@id` here is a URL uniquely identifying the enterprise, serialized as a `dfc-b:Enterprise`.
+
 Optionally expose a view with your endpoint configurations at `/.well-known/dfc/`, a view which accepts a GET request and responds with a JSON document like so:
 ```json
 {
@@ -36,3 +48,33 @@ If the resource server receives a 404 when requesting the above `.well-known` do
 Any scope which is left from the configuration is presumed missing. Note that in the current version of the CQCM proxy server, we are not consuming orders.
 
 It's a good idea to paginate your data if there's a lot of it. If you include in the response the key `next`, the cache refresh will follow this link to continue importing data until `next` is not returned or is returned with the value `null`.
+
+The data-server SHOULD accept a query parameter, `enterpriseUrlid`, which will be given as the url-encoded enterprise urlid (`@id`). Accepting this query parameter, the data-server SHOULD filter the data returned to the proxy server to include only the information relevant to that enterprise/user. On `ReadProducts` for example, the key for this is `dfc-b:suppliedBy`, as a supplied product is supplied by an enterprise.
+
+## Authenticating requests with Keycloak
+
+To authenticate your cache refresh endpoints with Keycloak:
+* fetch the Keycloak JWKS (JSON Web Key Sets) by making a GET request to `{KEYCLOAK_URL}/realms/{KEYCLOAK_REALM}/protocol/openid-connect/certs`. The keys are public.
+* use a library (typically) to decode the encoded token which the proxy server gave to you in the `Authorization` header of the request (the value comes in the format `Bearer {encoded_token}`.)
+* validate the claims of the client. Client ID must be present.
+* the Client ID is the WebID of the proxy server making the request. You can use this information to retrieve the scopes which have been assigned to the proxy server by a user.
+
+# Implementing webhooks for keeping proxy servers up-to-date
+
+A Postman collection has been created to accompany these docs which provides example events. It has not yet been published publicly.
+
+The webhook is called when one of three things happens:
+1. a resource which the proxy has access to has been created or updated. In this case, the data-server should POST the serialization of the object to the webhook directly, using the `eventType` `"update"`. A PUT operation will be performed with the data given.
+2. a resource which the proxy has access to has been deleted or permission to the object has been revoked. In this case, the data-server should POST the `@id` and `@type` of each resource _revoked_ in a list under the key `objects`. It should use the `eventType` `"revoke"`.
+3. the proxy has had a scope permission given or revoked on the data-server (for a given enterprise). In this case, the `eventType` should be `"refresh"`. The `enterpriseUrlid` should be the `@id` of the enterprise which granted/revoked their data.
+
+In all cases, the endpoint on the proxy server is `/djangoldp-dfc/webhook/`, and the request type is POST. Webhook requests MUST be authenticated, using a valid Keycloak client from the `KEYCLOAK_URL` and `KEYCLOAK_REALM`. To do so, set the `Authorization` header of your webhook request to `Bearer {encoded_token}`. The encoded token can be retrieved from Keycloak by making a POST request to `KEYCLOAK_URL` with the following body:
+
+```json
+{
+    "client_id": `KEYCLOAK_CLIENT_ID`,
+    "client_secret": `KEYCLOAK_CLIENT_SECRET`,
+    "grant_type": "client_credentials",
+    "scope": "WriteEnterprise",
+}
+```
