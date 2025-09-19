@@ -70,11 +70,11 @@ The webhook is called when one of three things happens:
 
 In all cases, the endpoint on the proxy server is `/djangoldp-dfc/webhook/`, and the request type is POST. Webhook requests MUST be authenticated, using a valid Keycloak client from the `KEYCLOAK_URL` and `KEYCLOAK_REALM`. To do so, set the `Authorization` header of your webhook request to `Bearer {encoded_token}`. The encoded token can be retrieved from Keycloak by making a POST request to `KEYCLOAK_URL` with the following body:
 
-```json
-{
-    "client_id": `KEYCLOAK_CLIENT_ID`,
-    "client_secret": `KEYCLOAK_CLIENT_SECRET`,
-    "grant_type": "client_credentials",
-    "scope": "WriteEnterprise",
-}
 ```
+client_id=$KEYCLOAK_CLIENT_ID,
+client_secret=$KEYCLOAK_CLIENT_SECRET,
+grant_type="client_credentials",
+scope="WriteEnterprise"
+```
+
+The Content-Type should be `x-www-form-urlencoded`.
