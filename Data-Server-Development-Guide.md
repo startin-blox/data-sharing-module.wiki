@@ -18,6 +18,22 @@ The proxy server consumes data from the data-server via two mechanisms: a *webho
 
 # Implementing Data-Server access for the cache refresh
 
+Once per day, and upon receiving a `refresh` webhook event for a given enterprise (see documentation on the webhooks below), the proxy server will attempt to import data from the data-server in JSON-LD format. The cache refresh happens in two GET requests:
+
+1. the proxy server will make a request to `.well-known/dfc/` on the data-server. If it responds 404, the proxy server will assume the default configuration:
+
+```json
+{
+    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadEnterprise": "/enterprises/",
+    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadProducts": "/supplied_products/",
+    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadOrders": "/orders/"
+}
+```
+
+The document defines the endpoints where data associated to a scope can be found (the configuration on ReadEnterprise defines where the resource server can retrieve instances of `dfc-b:Enterprise`.) Any scope which is left from the configuration is presumed missing. Note that in the current version of the CQCM proxy server, we are not consuming orders.
+
+2. The proxy server will make a GET request for each scope which is supported, on the configured endpoint. It will import the data which it finds.
+
 For each `Read*` scope that you wish to support (i.e. from Products, Orders and Enterprises), you will need to create a GET endpoint to retrieve the associated information, serialized into JSON-LD with the classes and properties from the DFC standard. These endpoints should be authenticated with Keycloak, and only resources granted to the platform/proxy server should be returned to it, once authenticated. For more information consult the data permissioning specification associated to this network.
 
 The information they share SHOULD be filtered by the scopes assigned to the proxy, and these scopes SHOULD be assigned per user (per enterprise).
@@ -33,19 +49,6 @@ Data returned by each endpoint MUST be serialized in valid RDF (e.g. JSON-LD) an
 ```
 
 `@id` here is a URL uniquely identifying the enterprise, serialized as a `dfc-b:Enterprise`.
-
-Optionally expose a view with your endpoint configurations at `/.well-known/dfc/`, a view which accepts a GET request and responds with a JSON document like so:
-```json
-{
-    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadEnterprise": "/enterprises/",
-    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadProducts": "/supplied_products/",
-    "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/scopes.rdf#ReadOrders": "/orders/"
-}
-```
-
-If the resource server receives a 404 when requesting the above `.well-known` document, it will presume the default configuration is available, defined in the JSON structure above. The document defines the endpoints where data associated to a scope can be found (the configuration on ReadEnterprise defines where the resource server can retrieve instances of `dfc-b:Enterprise`.)
-
-Any scope which is left from the configuration is presumed missing. Note that in the current version of the CQCM proxy server, we are not consuming orders.
 
 It's a good idea to paginate your data if there's a lot of it. If you include in the response the key `next`, the cache refresh will follow this link to continue importing data until `next` is not returned or is returned with the value `null`.
 
