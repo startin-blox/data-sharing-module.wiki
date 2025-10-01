@@ -1,8 +1,4 @@
----
-title: DPM API reference specification
----
-
-
+# DPM API reference specification
 
 ## Document goal
 
