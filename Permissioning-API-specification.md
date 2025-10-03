@@ -2,7 +2,7 @@
 
 ## Document goal
 
-This wiki page is the reference of the current data permissionning module API, which allows enterprises to manage platforms access to their general, products or orders data.
+This wiki page is the reference of the current data permissioning module API, which allows enterprises to manage platforms access to their general, products or orders data.
 
 It will allow platforms developers to implement the endpoints needed for the client side module to work properly.
 
